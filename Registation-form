@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Auth UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #d663ac, #2bb9cc);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Cards */
+.card {
+    background: #ebdce3;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #dad2d6;
+}
+
+.form-control:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106,17,203,0.3);
+}
+
+/* Buttons */
+.btn-modern {
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 25px;
+    color: rgb(244, 235, 242);
+}
+
+.btn-modern:hover {
+    opacity: 0.9;
+}
+
+/* Back button */
+.btn-back {
+    border-radius: 25px;
+}
+
+/* Progress */
+.progress {
+    height: 8px;
+}
+
+/* Title */
+.section-title {
+    font-weight: bold;
+}
+
+/* Layout spacing */
+.main-box {
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container main-box">
+
+    <h2 class="text-center mb-5 section-title">🎓 Students Registration System</h2>
+
+    <div class="row g-4">
+
+        <!-- SIGNUP BOX -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h4 class="text-center mb-3">Create Account</h4>
+
+                <!-- STEP 1 -->
+                <div id="step1">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="name" placeholder="Name">
+                        <label>Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" placeholder="Email">
+                        <label>Email</label>
+                    </div>
+
+                    <button class="btn btn-modern w-100" onclick="nextStep()">Next</button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div id="step2" style="display:none;">
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="password" placeholder="Password" onkeyup="checkStrength()">
+                        <label>Password</label>
+                    </div>
+
+                    <div class="progress mb-3">
+                        <div id="strengthBar" class="progress-bar bg-danger" style="width:0%"></div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="terms">
+                        <label class="form-check-label">Agree to Terms</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-secondary w-50" onclick="prevStep()">Back</button>
+                        <button class="btn btn-modern w-50" onclick="submitForm()">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN BOX -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h4 class="text-center mb-3">Login</h4>
+
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" placeholder="Email">
+                    <label>Email</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" placeholder="Password">
+                    <label>Password</label>
+                </div>
+
+                <button class="btn btn-modern w-100 mb-2">Login</button>
+
+                <div class="text-center">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#forgotModal">
+                        Forgot Password?
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="forgotModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Reset Password</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="email" class="form-control" placeholder="Enter your email">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-modern">Send Link</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast bg-success text-white">
+        <div class="toast-body">
+            🎉 Signup Successful!
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function nextStep() {
+    if (name.value === "" || email.value === "") {
+        alert("Fill all fields!");
+        return;
+    }
+    step1.style.display = "none";
+    step2.style.display = "block";
+}
+
+function prevStep() {
+    step1.style.display = "block";
+    step2.style.display = "none";
+}
+
+function checkStrength() {
+    let strength = password.value.length * 10;
+
+    if (strength < 40) {
+        strengthBar.style.width = strength + "%";
+        strengthBar.className = "progress-bar bg-danger";
+    } else if (strength < 70) {
+        strengthBar.style.width = strength + "%";
+        strengthBar.className = "progress-bar bg-warning";
+    } else {
+        strengthBar.style.width = "100%";
+        strengthBar.className = "progress-bar bg-success";
+    }
+}
+
+function submitForm() {
+    if (!terms.checked) {
+        alert("Accept terms first!");
+        return;
+    }
+    new bootstrap.Toast(toast).show();
+}
+</script>
+
+</body>
+</html>
